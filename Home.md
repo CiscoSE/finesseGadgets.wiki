@@ -18,6 +18,7 @@ Before we begin configuring the gadget, the following items need to be completed
         * My gadget leverages the CDN hosted JavaScript SDK. If you wish you can also download this and host it locally.
 1. Next we will modify the files to include Parse and Tropos keys that were acquired above.
     * Edit the agentTropoGadget.js and the supTropoGadget.js files and insert the appropriate keys between the “ “
+
     ![Insert your API Keys](http://me.bmcallister.com/gadgetimages/apikeys.jpg)
 
       **WARNING:** Because the keys are in a .js file they are not hidden. Do NOT host these files on a public web server. If there are concerns of agents/supervisors obtaining these keys, a server side script needs to be implemented for these functions. This can be accomplished in PHP or the like.
