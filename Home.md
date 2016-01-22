@@ -18,6 +18,31 @@ Before we begin configuring the gadget, the following items need to be completed
         * My gadget leverages the CDN hosted JavaScript SDK. If you wish you can also download this and host it locally.
 1. Next we will modify the files to include Parse and Tropos keys that were acquired above.
     * Edit the agentTropoGadget.js and the supTropoGadget.js files and insert the appropriate keys between the “ “
+    ![Insert your API Keys](http://me.bmcallister.com/gadgetimages/apikeys.jpg)
 
       **WARNING:** Because the keys are in a .js file they are not hidden. Do NOT host these files on a public web server. If there are concerns of agents/supervisors obtaining these keys, a server side script needs to be implemented for these functions. This can be accomplished in PHP or the like.
+    
+    * The gadgets can be deployed to Finesse’s 3rd party gadgets or on a local web server. I typically run all my gadgets on a separate web server. I find it easier to manage them.
+    * Gadgets load multiple JavaScript files when they initialize. The Gadgets are expecting the following to be in their directory:
+        * jquery-1.9.1.min.js
+        * finesse-10.5.1.js
+        * bootstrap.min.css 
+        * bootstrap.min.js
+    
+    If you choose to store these files elsewhere, update the paths in the agentTropoGadget.xml and supTropoGadget.xml.
+    ![](http://me.bmcallister.com/gadgetimages/libraries.jpg)
 
+1. Finally, update your finesse layout to include your new gadgets! 
+    * Navigate to Cisco Finesse Administration: https://<hostname or ip>:8445/cfadmin/
+    * Select the Team Resources tab and then select the team that you want to add this gadget to
+    * I like to copy the desktop layout XML from the text window into a text editor to modify. Once I am done making changes I copy and paste it back into the text window. Add the following to the agents layout:
+
+    ![](http://me.bmcallister.com/gadgetimages/finesse-layout2.jpg)
+    
+    Add the following to the supervisor layout:
+
+    ![](http://me.bmcallister.com/gadgetimages/finesse-layout1.jpg)
+
+1. Log into finesse as your agent and supervisor to test it out!
+
+**NOTE:** Finesse caches the gadgets when they are loaded. If changes are made to the xml or js files, the cache needs to be cleared manually if you want to see the changes right away. Otherwise it takes ~24 hours. To clear the cache, format the URL as follows when loading the finesse desktop: https://<hostname or IP>:8445/desktop/container/?nocache or restart the tomcat web service.
