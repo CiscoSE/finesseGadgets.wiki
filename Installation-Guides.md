@@ -18,8 +18,8 @@ Before we begin configuring the gadget, the following items need to be completed
 
         ![Insert your API Keys](http://me.bmcallister.com/gadgetimages/firebase_rules.jpg)
 
-1. Copy the URL for your Firebase application. It will look something like https://yourapplication.firebaseio.com/ This URL can be found on your dashboard.
-    * Edit the agentTropoGadget.js and the supTropoGadget.js files and insert the appropriate keys between the “ “
+       * Copy the URL for your Firebase application. It will look something like https://yourapplication.firebaseio.com/ This URL can be found on your dashboard.
+1. Edit the agentTropoGadget.js and the supTropoGadget.js files and insert the appropriate keys between the “ “
 
     ![Insert your API Keys](http://me.bmcallister.com/gadgetimages/apikeys.jpg)
 
