@@ -29,5 +29,5 @@ Installation Steps:
         `</gadgets> `    
     `</column> ` 
     
-    * Your finesse layout might not look exactly like this screenshot. The text inside the yellow box are the only lines we need to add. The rest is just for context.
+    * Your Finesse layout might not look exactly like this screenshot. The text inside the yellow box are the only lines we need to add. The rest is just for context.
     ![](http://me.bmcallister.com/gadgetimages/finesselayout.jpg)
