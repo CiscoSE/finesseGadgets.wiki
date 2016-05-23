@@ -1,5 +1,10 @@
+# About:
 This gadget displays an agent’s call history throughout the day. Each contact in the history can be called back with a single click. A tally of the agent’s inbound/outbound calls and duration is tracked at the top of the gadget. The history can be sorted by clicking on the header of any of the columns. The history is reset at the start of each day.
 
+# Compatibility & Support:
+I have tested this gadget with UCCX 10.6 and 11.0. PCCE/CCE use the same API and should work fine. Please let me know if you have success with other versions and I can update accordingly. Support is on a best effort basis. If you run into problems, please create a new Issue via Github and I will be notified. 
+
+# Before Install:
 Before deploying this gadget create a not ready reason code in the Finesse Administration for call back purposes. This reason code will be used if the agent is in a ready state when clicking the call back button in the gadget. You will need to obtain the reason code ID. Unfortunately, this doesn’t match the “reason code” in the Finesse Administration. A quick way to determine the ID is to load the following URL in your browser. This pulls a list of not ready reasons using the Finesse web API:
  `https://<finesse hostname or ip>:8445/finesse/api/ReasonCodes?category=NOT_READY` When prompted enter a UCCX admin username/password
 The reason code ID is located in the URI element as pictured here:
@@ -13,7 +18,7 @@ In the latest version of the Call History Gadget, customer specific settings hav
  1. Access code required to make an outbound call. Ie: 9
  1. A call variable to include in the detail column of the history. This could be an account number captured by the IVR or similar information.
 
-Installation Steps:
+# Installation Steps:
 
 1. Download the latest copy of the gadget from [GitHub](https://github.com/bdm1981/finesseGadgets)  
 1. Open callHistoryConfig.js. Set the values below to match your deployment and save the changes:
@@ -36,3 +41,10 @@ Installation Steps:
     
     * Your Finesse layout might not look exactly like this screenshot. The text inside the yellow box are the only lines we need to add. The rest is just for context.
     ![](http://me.bmcallister.com/gadgetimages/finesselayout.jpg)
+
+# Troubleshooting:
+All call history is stored in the browser's local storage. If the browser is closed and re-opened, the history is maintained. If the browser is closed or crashes before a call ends, the history for that call will not be captured. Clearing the browser's cache will clear the agent’s history that had been captured for the day.
+
+If your agent experiences issues with the gadget, use the “Send Error Report” feature within Finesse. This will capture the Agent's browser logs and upload them to the UCCX server. RTMT can be used to pull the logs off of the server. This must be done during the Finesse session that is experiencing issues. If the browser is closed or reset, all useful logs are gone.
+
+The Finesse server caches all gadgets. If updates are made to a gadget either the Finesse Tomcat service must be restarted (not recommended during production!) or the ?nocache flag can be added to the end of the Finesse URL in the browser. For example: https://uccx.chilab.cisco.com:8445/desktop/container/?nocache. The ?nocache flag forces a new version of the gadget to be loaded. After 24 hours Tomcat will automatically update its cached gadgets as well.
