@@ -2,7 +2,16 @@
 This gadget displays an agent’s call history throughout the day. Each contact in the history can be called back with a single click. A tally of the agent’s inbound/outbound calls and duration is tracked at the top of the gadget. The history can be sorted by clicking on the header of any of the columns. The history is reset at the start of each day.
 
 # Compatibility & Support:
-I have tested this gadget with UCCX 10.6 and 11.0. PCCE/CCE use the same API and should work fine. Please let me know if you have success with other versions and I can update accordingly. Support is on a best effort basis. If you run into problems, please create a new Issue via Github and I will be notified. 
+Platform | Version | Supported Browser |
+-------- | :-----: | ------: |
+UCCX     | 10.5   | FF ESR 24+, IE 8+  |
+UCCX     | 10.6    | FF ESR 24+, IE 8+  |
+UCCX     | 11.0   | FF ESR 24+, IE 8+  |
+UCCX     | 11.5    | FF ESR 24+, IE 8+, Chrome  |
+UCCE     | 10.X    | Not Tested  |
+UCCE     | 11.0    | FF ESR 24+, IE 8+ |
+UCCE     | 11.5   | Not Tested  |
+The versions listed above with browser versions have been tested. Please let me know if you have success with other versions and I can update accordingly. Support is on a best effort basis. If you run into problems, please create a new Issue via Github and I will be notified. 
 
 # Before Install:
 Before deploying this gadget create a not ready reason code in the Finesse Administration for call back purposes. This reason code will be used if the agent is in a ready state when clicking the call back button in the gadget. You will need to obtain the reason code ID. Unfortunately, this doesn’t match the “reason code” in the Finesse Administration. A quick way to determine the ID is to load the following URL in your browser. This pulls a list of not ready reasons using the Finesse web API:
