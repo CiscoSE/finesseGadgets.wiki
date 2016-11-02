@@ -12,29 +12,27 @@ Before we begin configuring the gadget, the following items need to be completed
 1. Create an account at firebaseio.com
     * Firebase's free tier allows for up to 100 concurrent connections.
     * Create a new application from the Firebase dashboard.
-    * After the application has been created, click on Manage App
-        * Select secrets on the toolbar. Click on Show and copy the secret.
-        * Select security and rules on the toolbar. Update the rules to match the screenshot below. Insert your secret between the single quotes after auth ==.
+    * After the application has been created, click on Authentication and then Sign-in methods.
+        * Enable email/password to match the screenshot below.
+         ![](http://me.bmcallister.com/gadgetimages/firebase02.jpg)
+        * Next click on Users and add a new user. This is how your gadget will authenticate.
+         ![](http://me.bmcallister.com/gadgetimages/firebase03.jpg)
+        * Next click web setup in the upper right of the firebase console and copy the values inside the red box.
+         ![](http://me.bmcallister.com/gadgetimages/firebase04.jpg)
+         ![](http://me.bmcallister.com/gadgetimages/firebase05.jpg)
+    * After the authentication steps are complete and the values have been saved for use in the finesse gadget, click on Database and then rules.
+        * Make sure the rules match the screenshot below.
+         ![](http://me.bmcallister.com/gadgetimages/firebase01.jpg)
 
-        ![Insert your API Keys](http://me.bmcallister.com/gadgetimages/firebase_rules.jpg)
 
-       * Copy the URL for your Firebase application. It will look something like https://yourapplication.firebaseio.com/ This URL can be found on your dashboard.
 1. Edit the agentTropoGadget.js and the supTropoGadget.js files and insert the appropriate keys between the “ “
 
     ![Insert your API Keys](http://me.bmcallister.com/gadgetimages/apikeys.jpg)
 
       **WARNING:** Because the keys are in a .js file they are not hidden. Do NOT host these files on a public web server. If there are concerns of agents/supervisors obtaining these keys, a server side script needs to be implemented for these functions. This can be accomplished in PHP or the like.
-    
-    * Update both agentTropoGadget.js and supTropoGadget.js with the URL for your Firebase application.
-
-    ![Insert your API Keys](http://me.bmcallister.com/gadgetimages/yourapp.jpg)
 
     * The gadgets can be deployed to Finesse’s 3rd party gadgets or on a local web server. I typically run all my gadgets on a separate web server. I find it easier to manage them.
-    * Gadgets load multiple JavaScript files when they initialize. The Gadgets are expecting the following to be in their directory:
-        * jquery-1.9.1.min.js
-        * finesse-10.5.1.js
-        * bootstrap.min.css 
-        * bootstrap.min.js
+    * Gadgets load multiple JavaScript files when they initialize. make sure the version of the SMS gadget matches the version of finesse you have deployed. The preferences and JS locations differ depending on the Finesse version.
     
     If you choose to store these files elsewhere, update the paths in the agentTropoGadget.xml and supTropoGadget.xml.
     ![](http://me.bmcallister.com/gadgetimages/libraries.jpg)
