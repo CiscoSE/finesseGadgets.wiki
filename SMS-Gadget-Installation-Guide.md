@@ -27,7 +27,7 @@ Before we begin configuring the gadget, the following items need to be completed
 
 1. Edit the agentTropoGadget.js and the supTropoGadget.js files and insert the appropriate keys between the “ “
 
-    ![Insert your API Keys](http://me.bmcallister.com/gadgetimages/apikeys.jpg)
+    ![Insert your API Keys](http://me.bmcallister.com/gadgetimages/apikeys2.jpg)
 
       **WARNING:** Because the keys are in a .js file they are not hidden. Do NOT host these files on a public web server. If there are concerns of agents/supervisors obtaining these keys, a server side script needs to be implemented for these functions. This can be accomplished in PHP or the like.
 
