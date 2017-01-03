@@ -14,20 +14,20 @@ Before we begin configuring the gadget, the following items need to be completed
     * Create a new application from the Firebase dashboard.
     * After the application has been created, click on Authentication and then Sign-in methods.
         * Enable email/password to match the screenshot below.
-         ![](http://me.bmcallister.com/gadgetimages/firebase02.jpg)
+         ![](https://s3.amazonaws.com/bdm-files/screenshots/firebase02.jpg)
         * Next click on Users and add a new user. This is how your gadget will authenticate.
-         ![](http://me.bmcallister.com/gadgetimages/firebase03.jpg)
+         ![](https://s3.amazonaws.com/bdm-files/screenshots/firebase03.jpg)
         * Next click web setup in the upper right of the firebase console and copy the values inside the red box.
-         ![](http://me.bmcallister.com/gadgetimages/firebase04.jpg)
-         ![](http://me.bmcallister.com/gadgetimages/firebase05.jpg)
+         ![](https://s3.amazonaws.com/bdm-files/screenshots/firebase04.jpg)
+         ![](https://s3.amazonaws.com/bdm-files/screenshots/firebase05.jpg)
     * After the authentication steps are complete and the values have been saved for use in the finesse gadget, click on Database and then rules.
         * Make sure the rules match the screenshot below.
-         ![](http://me.bmcallister.com/gadgetimages/firebase01.jpg)
+         ![](https://s3.amazonaws.com/bdm-files/screenshots/firebase01.jpg)
 
 
 1. Edit the agentTropoGadget.js and the supTropoGadget.js files and insert the appropriate keys between the “ “
 
-    ![Insert your API Keys](http://me.bmcallister.com/gadgetimages/apikeys2.jpg)
+    ![Insert your API Keys](https://s3.amazonaws.com/bdm-files/screenshots/apikeys2.jpg)
 
       **WARNING:** Because the keys are in a .js file they are not hidden. Do NOT host these files on a public web server. If there are concerns of agents/supervisors obtaining these keys, a server side script needs to be implemented for these functions. This can be accomplished in PHP or the like.
 
@@ -35,18 +35,18 @@ Before we begin configuring the gadget, the following items need to be completed
     * Gadgets load multiple JavaScript files when they initialize. make sure the version of the SMS gadget matches the version of finesse you have deployed. The preferences and JS locations differ depending on the Finesse version.
     
     If you choose to store these files elsewhere, update the paths in the agentTropoGadget.xml and supTropoGadget.xml.
-    ![](http://me.bmcallister.com/gadgetimages/libraries.jpg)
+    ![](https://s3.amazonaws.com/bdm-files/screenshots/libraries.jpg)
 
 1. Finally, update your Finesse layout to include your new gadgets! 
     * Navigate to Cisco Finesse Administration: https://<hostname or ip>:8445/cfadmin/
     * Select the Team Resources tab and then select the team that you want to add this gadget to
     * I like to copy the desktop layout XML from the text window into a text editor to modify. Once I am done making changes, I copy and paste it back into the text window. Add the following to the agents layout:
 
-    ![](http://me.bmcallister.com/gadgetimages/finesse-layout2.jpg)
+    ![](https://s3.amazonaws.com/bdm-files/screenshots/finesse-layout2.jpg)
     
     Add the following to the supervisor layout:
 
-    ![](http://me.bmcallister.com/gadgetimages/finesse-layout1.jpg)
+    ![](https://s3.amazonaws.com/bdm-files/screenshots/finesse-layout1.jpg)
 
 1. Log into finesse as your agent and supervisor to test it out!
 
