@@ -18,7 +18,7 @@ Before deploying this gadget create a not ready reason code in the Finesse Admin
  `https://<finesse hostname or ip>:8445/finesse/api/ReasonCodes?category=NOT_READY` When prompted enter a UCCX admin username/password
 The reason code ID is located in the URI element as pictured here:
 
-![](http://me.bmcallister.com/gadgetimages/reasoncodes.jpg)
+![](https://s3.amazonaws.com/bdm-files/screenshots/reasoncodes.jpg)
 
 For this example I am using reason code 5.
 
@@ -32,7 +32,7 @@ In the latest version of the Call History Gadget, customer specific settings hav
 1. Download the latest copy of the gadget from [GitHub](https://github.com/bdm1981/finesseGadgets)  
 1. Open callHistoryConfig.js. Set the values below to match your deployment and save the changes:
 
-![](http://me.bmcallister.com/gadgetimages/callHistoryConfig.jpg)
+![](https://s3.amazonaws.com/bdm-files/screenshots/callHistoryConfig.jpg)
  
 1. Gadgets can be installed on your own web server or directly on the Finesse server. In order to install on the Finesse server follow these steps:  
     * If you have never installed gadgets on the system before, the 3rdpartygadget account password must first be set. This is done by connecting to the uccx server via SSH and running the following command: `utils reset_3rdpartygadget_password`  
@@ -49,7 +49,7 @@ In the latest version of the Call History Gadget, customer specific settings hav
     `</column> ` 
     
     * Your Finesse layout might not look exactly like this screenshot. The text inside the yellow box are the only lines we need to add. The rest is just for context.
-    ![](http://me.bmcallister.com/gadgetimages/finesselayout.jpg)
+    ![](https://s3.amazonaws.com/bdm-files/screenshots/finesselayout.jpg)
 
 # Troubleshooting:
 All call history is stored in the browser's local storage. If the browser is closed and re-opened, the history is maintained. If the browser is closed or crashes before a call ends, the history for that call will not be captured. Clearing the browser's cache will clear the agent’s history that had been captured for the day.
