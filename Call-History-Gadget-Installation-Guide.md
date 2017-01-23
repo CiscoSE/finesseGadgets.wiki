@@ -30,28 +30,60 @@ In the latest version of the Call History Gadget, customer specific settings hav
 # Installation Steps:
 
 1. Download the latest copy of the gadget from [GitHub](https://github.com/bdm1981/finesseGadgets)  
-1. Open callHistoryConfig.js. Set the values below to match your deployment and save the changes:
+1. Open `callHistoryConfig.js`. Set the values below to match your deployment and save the changes:
 
-![](https://s3.amazonaws.com/bdm-files/screenshots/callHistoryConfig.jpg)
+  ![](https://s3.amazonaws.com/bdm-files/screenshots/callHistoryConfig.jpg)
+
+1. Depending on the version of UCCX/CCE you are running and where the gadget will be installed, the `callHistoryGadget.xml` file will need to be modified with the proper location of the finesse and jQuery javascript libraries. I have included 3 blocks of commented out code. Uncomment the Finesse and jQuery line that matches your deployment. The example below shows how my lab is configured. I am running UCCX 11.5 with the gadget hosted on an external web server. 
+
+``` HTML
+    <!-- Uncomment the scripts below for when running 10.5 and earliery -->
+    <!-- jQuery 1.5 -->
+    <!-- <script type="text/javascript" src="jquery-1.9.1.min.js"></script> -->
+    <!-- Finesse Library -->
+    <!-- <script type="text/javascript" src="finesse-10.5.1.js"></script> -->
+
+    <!-- Uncomment the scripts below for 10.6 and later as a 3rd party gadget -->
+    <!-- jQuery when running as a 3rd party gadget -->
+    <!-- <script type="text/javascript" src="/desktop/assets/js/jquery.min.js"></script> -->
+    <!-- Finesse Library when running as a 3rd party gadget-->
+    <!-- <script type="text/javascript" src="/desktop/assets/js/finesse.js"></script> --> 
+
+    <!-- Uncomment the scripts below for 10.6 and later and the gadget is hosted on another server -->
+    <!-- jQuery when running as a 3rd party gadget -->
+    <script type="text/javascript" src="https://uccx.chilab.cisco.com:8445/desktop/assets/js/jquery.min.js"></script>
+    <!-- Finesse Library when running as a 3rd party gadget-->
+    <script type="text/javascript" src="https://uccx.chilab.cisco.com:8445/desktop/assets/js/finesse.js"></script>
+```
  
 1. Gadgets can be installed on your own web server or directly on the Finesse server. In order to install on the Finesse server follow these steps:  
     * If you have never installed gadgets on the system before, the 3rdpartygadget account password must first be set. This is done by connecting to the uccx server via SSH and running the following command: `utils reset_3rdpartygadget_password`  
     * Once the password has been set SFTP to the UCCX server with with the username: 3rdpartygadget and the password set in the previous step. filezilla (windows) or transmit (mac) are two of my preferred SFTP clients.    
     * Upload the `callHistoryGadget` folder into the `files` directory.  
-1. Next we will update the Finesse layout to point to the new gadget. Load the Finesse administration by going to: https://<hostname or ip>:8445/cfadmin/  
+1. Next we will update the Finesse layout to point to the new gadget. Load the Finesse administration by going to: `https://<hostname or ip>:8445/cfadmin/`  
     * If your team’s are utilizing the default layout, Click on the desktop layout tab. Otherwise, click on the Team Resources tab to edit a specific team's layout.  
     * I prefer to copy the Desktop Layout XML to a text editor, modify it and then paste it back once you are complete. Where you place the Call History Gadget is your preference. In this example I am placing the gadget under the HOME tab in a column next to the CUIC live data gadgets. If you uploaded the gadget as a instructed above, you can copy the following lines:
-  
-    `<column>`    
-        `<gadgets> `   
-            `<gadget>/3rdpartygadget/files/callHistoryGadget/callHistoryGadget.xml</gadget>`  
-        `</gadgets> `    
-    `</column> ` 
-    
-    * Your Finesse layout might not look exactly like this screenshot. The text inside the yellow box are the only lines we need to add. The rest is just for context.
+  ``` XML  
+    <column>   
+        <gadgets>
+            <gadget>/3rdpartygadget/files/callHistoryGadget/callHistoryGadget.xml</gadget> 
+        </gadgets>    
+    </column> 
+```
+
+  * Your Finesse layout might not look exactly like this screenshot. The text inside the yellow box are the only lines we need to add. The rest is just for context.
     ![](https://s3.amazonaws.com/bdm-files/screenshots/finesselayout.jpg)
 
 # Troubleshooting:
+I have found that when the gadget isn't logging calls, it is usually due to the javascript libraries not loading. One quick way to determine this is if the call tallies are displayed during the initial load. If the gadget appears like the image below, it is a good sign that they have loaded properly.
+
+  ![Success](https://s3.amazonaws.com/bdm-files/screenshots/callhistory-success.jpg)
+
+If the table headers are displayed and nothing else, this is an indicator that jQuery didn't load. Below is an example of this.
+
+  ![Error](https://s3.amazonaws.com/bdm-files/screenshots/callhistory-error.jpg)
+
+
 All call history is stored in the browser's local storage. If the browser is closed and re-opened, the history is maintained. If the browser is closed or crashes before a call ends, the history for that call will not be captured. Clearing the browser's cache will clear the agent’s history that had been captured for the day.
 
 If your agent experiences issues with the gadget, use the “Send Error Report” feature within Finesse. This will capture the Agent's browser logs and upload them to the UCCX server. RTMT can be used to pull the logs off of the server. This must be done during the Finesse session that is experiencing issues. If the browser is closed or reset, all useful logs are gone.
