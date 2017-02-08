@@ -4,14 +4,19 @@ This gadget displays an agent’s call history throughout the day. Each contact 
 # Compatibility & Support:
 Platform | Version | Supported Browser |
 -------- | :-----: | ------: |
-UCCX     | 10.5   | FF ESR 24+, IE 8+  |
-UCCX     | 10.6    | FF ESR 24+, IE 8+  |
-UCCX     | 11.0   | FF ESR 24+, IE 8+  |
-UCCX     | 11.5    | FF ESR 24+, IE 8+, Chrome  |
+UCCX     | 10.5   | FF ESR 24+, IE 9+  |
+UCCX     | 10.6    | FF ESR 24+, IE 9+  |
+UCCX     | 11.0   | FF ESR 24+, IE 9+  |
+UCCX     | 11.5    | FF ESR 24+, IE 9+, Chrome  |
 UCCE     | 10.X    | Not Tested  |
-UCCE     | 11.0    | FF ESR 24+, IE 8+ |
+UCCE     | 11.0    | FF ESR 24+, IE 9+ |
 UCCE     | 11.5   | Not Tested  |
-The versions listed above with browser versions have been tested. Please let me know if you have success with other versions and I can update accordingly. Support is on a best effort basis. If you run into problems, please create a new Issue via Github and I will be notified. 
+The versions listed above with browser versions have been tested. Please let me know if you have success with other versions and I can update accordingly. Support is on a best effort basis. If you believe you have run into a software bug, please open an issue in Github and I will be notified. If you are having issues getting the gadget working after reviewing the troubleshooting section, please contact me via email or [CIsco Spark](https://web.cicospark.com) at: bmcallis@cisco.com. Please include the following details:
+* CCX, PCCE, or CCE
+* Version:
+* Browser and version:
+* gadget Deployment: on finesse or external server
+* error messages or screenshots.
 
 # Before Install:
 Before deploying this gadget create a not ready reason code in the Finesse Administration for call back purposes. This reason code will be used if the agent is in a ready state when clicking the call back button in the gadget. You will need to obtain the reason code ID. Unfortunately, this doesn’t match the “reason code” in the Finesse Administration. A quick way to determine the ID is to load the following URL in your browser. This pulls a list of not ready reasons using the Finesse web API:
@@ -79,7 +84,7 @@ I have found that when the gadget isn't logging calls, it is usually due to the 
 
   ![Success](https://s3.amazonaws.com/bdm-files/screenshots/callhistory-success.jpg)
 
-If the table headers are displayed and nothing else, this is an indicator that jQuery didn't load. Below is an example of this.
+If the table headers are displayed and nothing else, this is an indicator that jQuery didn't load. Below is an example of this. If the call history isn't populating as shown in the screenshot below. This can also be caused by IE running in compatibility mode.
 
   ![Error](https://s3.amazonaws.com/bdm-files/screenshots/callhistory-error.jpg)
 
