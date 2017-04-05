@@ -11,6 +11,7 @@ UCCX     | 11.5    | FF ESR 24+, IE 9+, Chrome  |
 UCCE     | 10.X    | Not Tested  |
 UCCE     | 11.0    | FF ESR 24+, IE 9+ |
 UCCE     | 11.5   | Not Tested  |
+
 The versions listed above with browser versions have been tested. Please let me know if you have success with other versions and I can update accordingly. Support is on a best effort basis. If you believe you have run into a software bug, please open an issue in Github and I will be notified. If you are having issues getting the gadget working after reviewing the troubleshooting section, please contact me via email or [CIsco Spark](https://web.cicospark.com) at: bmcallis@cisco.com. Please include the following details:
 * CCX, PCCE, or CCE
 * Version:
@@ -94,3 +95,12 @@ All call history is stored in the browser's local storage. If the browser is clo
 If your agent experiences issues with the gadget, use the “Send Error Report” feature within Finesse. This will capture the Agent's browser logs and upload them to the UCCX server. RTMT can be used to pull the logs off of the server. This must be done during the Finesse session that is experiencing issues. If the browser is closed or reset, all useful logs are gone.
 
 The Finesse server caches all gadgets. If updates are made to a gadget either the Finesse Tomcat service must be restarted (not recommended during production!) or the ?nocache flag can be added to the end of the Finesse URL in the browser. For example: https://uccx.chilab.cisco.com:8445/desktop/container/?nocache. The ?nocache flag forces a new version of the gadget to be loaded. After 24 hours Tomcat will automatically update its cached gadgets as well.
+
+# E164 Dialing:
+If your dial plan is configured for E164 dialing, comment out the following block of code from the callHistoryGadget.js file
+```JavaScript
+     // remove + from +e164 formatted numbers
+      if(number[0] === "+"){
+        number = number.slice(1);
+      }
+```
