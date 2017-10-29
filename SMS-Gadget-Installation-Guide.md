@@ -9,7 +9,7 @@ Before we begin configuring the gadget, the following items need to be completed
     * There is no cost for development accounts. In order to enable outbound SMS on the dev number, you need to open a support case with Tropo by email: support@tropo.com. Simply request outbound to be enabled on the number you were assigned. They turned this around very fast!
     * Add the tropo.js script to your application. 
     * Copy the messaging API Key. This will be added to the gadget js files
-1. Create an account at firebaseio.com
+1. Create an account at [firebase.google.com](https://firebase.google.com)
     * Firebase's free tier allows for up to 100 concurrent connections.
     * Create a new application from the Firebase dashboard.
     * After the application has been created, click on Authentication and then Sign-in methods.
