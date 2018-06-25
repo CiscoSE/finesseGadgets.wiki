@@ -12,6 +12,8 @@ UCCE     | 10.X    | Not Tested  |
 UCCE     | 11.0    | FF ESR 24+, IE 9+ |
 UCCE     | 11.5   | Not Tested  |
 
+**Note:** Finesse 11.6 has a built in call history gadget that. Please see the release notes for more information: [Release Notes](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cust_contact/contact_center/crs/express_11_6/release/guide/uccx_b_release-notes-for-uccx-116/uccx_b_release-notes-for-uccx-116_chapter_011.html)
+
 The versions listed above with browser versions have been tested. Please let me know if you have success with other versions and I can update accordingly. Support is on a best effort basis. If you believe you have run into a software bug, please open an issue in Github and I will be notified. If you are having issues getting the gadget working after reviewing the troubleshooting section, please contact me via email or [CIsco Spark](https://web.cicospark.com) at: bmcallis@cisco.com. Please include the following details:
 * CCX, PCCE, or CCE
 * Version:
