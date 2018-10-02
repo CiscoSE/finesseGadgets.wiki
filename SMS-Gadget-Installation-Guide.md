@@ -1,4 +1,7 @@
-## Tropo SMS Gadget Installation Guide
+## 10/1/18 Update
+This gadget will no longer work as is. Please see the note in the readme for more details.
+
+## ~~Tropo SMS Gadget Installation Guide~~
 
 The SMS gadget enables agents to send SMS messages directly from the Finesse desktop using Cisco Tropo. If you wish to store interaction history and allow supervisors to review messages, Firebaseio.com is used to store this information in the cloud (Once cloud context is available, I will look at using it). You could modify this to store information in a local database as well. My goal was to make this as simple to deploy as possible.
 
